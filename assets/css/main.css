@@ -1,0 +1,209 @@
+/* =====================================================================
+   SpeakWise — Design System
+   Dark theme, glassmorphism, blue/cyan/violet gradient accents
+   ===================================================================== */
+
+:root {
+  /* Base palette — sampled from SpeakWise reference image */
+  --bg-void:        #05070d;
+  --bg-navy:        #090b16;
+  --bg-navy-light:  #10122a;
+  --surface:        rgba(255, 255, 255, 0.04);
+  --surface-hover:  rgba(255, 255, 255, 0.07);
+  --border-glass:   rgba(255, 255, 255, 0.09);
+  --border-glow:    rgba(124, 58, 237, 0.35);
+
+  /* Accent gradient family — sampled from logo badge / CTA button / gradient text */
+  --accent-blue:    #2f69fb;
+  --accent-cyan:    #4f7dff;
+  --accent-violet:  #8b3ff3;
+  --accent-badge:   #6137fb;
+  --gradient-main:  linear-gradient(100deg, #2f69fb 0%, #6137fb 55%, #8b3ff3 100%);
+  --gradient-glow:  linear-gradient(135deg, rgba(47,105,251,0.35), rgba(139,63,243,0.35));
+
+  /* Text */
+  --text-primary:   #eef2fb;
+  --text-secondary: #9aa5c0;
+  --text-muted:     #6b7591;
+
+  /* Feedback */
+  --success: #34d399;
+  --error:   #f87171;
+  --warning: #fbbf24;
+
+  /* Radii & shadow */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 40px rgba(79, 156, 255, 0.15);
+
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* =====================================================================
+   Light theme — activated by <html data-theme="light">
+   (set by an inline script in <head>, from Settings > Theme)
+   ===================================================================== */
+html[data-theme="light"] {
+  --bg-void:        #f4f6fb;
+  --bg-navy:        #ffffff;
+  --bg-navy-light:  #ffffff;
+  --surface:        rgba(15, 23, 42, 0.035);
+  --surface-hover:  rgba(15, 23, 42, 0.07);
+  --border-glass:   rgba(15, 23, 42, 0.10);
+  --border-glow:    rgba(124, 58, 237, 0.25);
+
+  --text-primary:   #12172b;
+  --text-secondary: #4a5578;
+  --text-muted:     #7c85a3;
+
+  --shadow-soft: 0 8px 28px rgba(30, 41, 82, 0.08);
+  --shadow-glow: 0 0 30px rgba(79, 156, 255, 0.12);
+}
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(79,156,255,0.06), transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(139,63,243,0.06), transparent 40%);
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.18); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: radial-gradient(ellipse at top, var(--bg-navy-light) 0%, var(--bg-void) 65%);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(79,156,255,0.10), transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(167,139,250,0.10), transparent 40%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--font-body); cursor: pointer; }
+input, select, textarea { font-family: var(--font-body); }
+
+/* ---------- Glass card ---------- */
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-soft);
+}
+
+.glass-card:hover { background: var(--surface-hover); }
+
+/* ---------- Gradient text ---------- */
+.gradient-text {
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 999px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--gradient-main);
+  color: #061018;
+  box-shadow: 0 8px 24px rgba(79, 156, 255, 0.35);
+}
+.btn-primary:hover { box-shadow: 0 10px 30px rgba(79, 156, 255, 0.5); }
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+}
+.btn-ghost:hover { background: var(--surface-hover); }
+
+.btn-block { width: 100%; }
+
+/* ---------- Form fields ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+.field label { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+.field input {
+  background: var(--surface);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  color: var(--text-primary);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(79, 156, 255, 0.15);
+}
+.field-error { color: var(--error); font-size: 13px; min-height: 18px; }
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 8px; }
+
+/* ---------- Utility ---------- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-8 { gap: 8px; } .gap-12 { gap: 12px; } .gap-16 { gap: 16px; } .gap-24 { gap: 24px; }
+
+/* ---------- Toast / alert ---------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-navy-light);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  padding: 14px 22px;
+  font-size: 14px;
+  box-shadow: var(--shadow-soft);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.toast.show { opacity: 1; }
+.toast.error { border-color: var(--error); }
+.toast.success { border-color: var(--success); }
+
+@media (max-width: 640px) {
+  .container { padding: 0 16px; }
+}
